@@ -2,24 +2,27 @@ import re
 HISTORY_FILE = "history.txt"
 
 def history_file():
-    file = open(HISTORY_FILE, "r")
-    lines = file.readlines()
+    try:
+        with open(HISTORY_FILE, "r") as file:
+            lines = file.readlines()
+    except FileNotFoundError:
+        print("no history yet")
+        return
+
     if len(lines) == 0:
         print("no history yet")
     else:
         for line in reversed(lines):
             print(line.strip())
-    file.close()
 
 def clear_history():
-    file = open(HISTORY_FILE, "w")
-    file.close()
+    with open(HISTORY_FILE, "w"):
+        pass
     print("history cleared")
 
 def save_to_file(expression, result):
-    file = open(HISTORY_FILE, "a")
-    file.write(expression + "=" + str(result) + "\n")
-    file.close()
+    with open(HISTORY_FILE, "a") as file:
+        file.write(expression + "=" + str(result) + "\n")
 
 def standard_calculator(user):
     parts = re.split(r'\s*([\+\-\*\/])\s*', user.strip())
