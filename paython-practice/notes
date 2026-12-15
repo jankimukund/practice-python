@@ -1,0 +1,40 @@
+employees = [
+    {"name": "janki", "dept": "IT"},
+    {"name": "amit", "dept": "HR"},
+    {"name": "priya", "dept": "IT"},
+    {"name": "raj", "dept": "Sales"}
+]
+
+it_staff = filter(lambda emp: emp["dept"] == "IT", employees)
+
+it_names = list(map(lambda emp: emp["name"].upper(), it_staff))
+
+print(it_names)
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+files = ["resume.pdf", "photo.jpg", "app.py", "notes.pdf", "index.html"]
+
+
+pdf_files = [f for f in files if f.endswith(".pdf")]
+
+print(pdf_files)
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+raw_names = ["  janki ", "MUKUND  ", "  aMit"]
+
+clean_names = [name.strip().title() for name in raw_names]
+
+print(clean_names)
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+users = [
+    {"id": 1, "name": "Janki", "email": "janki@example.com", "active": True},
+    {"id": 2, "name": "Rahul", "email": "rahul@example.com", "active": False},
+    {"id": 3, "name": "Priya", "email": "priya@example.com", "active": True}
+]
+
+active_emails = [u["email"] for u in users if u["active"]]
+
+print(active_emails)
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
